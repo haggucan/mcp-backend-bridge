@@ -1,0 +1,90 @@
+Phase 1: Context Engineering & The MCP Standard (2-3 weeks)
+The Goal: Stop "copy-pasting" into chat. Learn to build the "USB-C ports" for AI to plug directly into your backend.
+
+Core Tech: Model Context Protocol (MCP), JSON-RPC 2.0, Tool Definition.
+
+The Shift: You aren't just writing an API for a frontend; you are writing a "Tool" for an LLM to call.
+
+WHY THIS MATTERS: In 2026, the most valuable backend devs aren't just building REST APIs - they're building AI-native interfaces. Companies are looking for devs who can make their backends "LLM-readable."
+
+Homework 1: The "Self-Aware" DB Task: Build a local MCP Server using Node.js or Python that connects to a local PostgreSQL database.
+
+Requirement: The server must expose a tool called query_database that allows an AI (like Claude Desktop or Claude Code) to see the schema and run read-only SQL queries.
+
+Constraint: Implement a "guardrail" layer that blocks any DROP, DELETE, or TRUNCATE commands via regex or a SQL parser before they hit the DB.
+
+BONUS CHALLENGE: Add a second tool called suggest_query that uses an LLM to generate SQL based on natural language questions about your schema.
+
+Phase 2: Intelligence-Augmented Retrieval (RAG 2.0) (3-4 weeks)
+The Goal: Move beyond simple keyword search. Give your backend the ability to "understand" unstructured data (logs, docs, user history).
+
+Core Tech: pgvector (Postgres), Pinecone/Qdrant, Embeddings (text-embedding-3-small or OpenAI Ada-002), Hybrid Search (BM25 + Vector).
+
+The Shift: Databases are no longer just for rows; they are for "semantic meaning."
+
+WHY THIS MATTERS: Vector search is becoming as fundamental as SQL. Companies need devs who can build intelligent search, recommendation systems, and RAG pipelines. This is THE most in-demand skill for 2026.
+
+Homework 2: Semantic Log Explorer Task: Create a backend service that ingests your application logs into a Postgres database using pgvector.
+
+Requirement: Write a "Search" endpoint that doesn't use LIKE %error%. Instead, it should take a natural language query (e.g., "Why did the payment fail for user 501?") and find the most semantically similar log entries.
+
+Homework: Compare the results  (4-5 weeks)
+The Goal: Build systems that don't just "respond" but "plan."
+
+Core Tech: LangGraph, CrewAI, AutoGen, or Temporal (for long-running workflows).
+
+The Shift: Moving from deterministic "If/Else" logic to probabilistic "Plan/Act/Observe" loops.
+
+WHY THIS MATTERS: Agentic systems are the future of automation. Backend devs who can build reliable, multi-step AI workflows will be irreplaceable. This is where AI transitions from "tool" to "colleague."
+
+Homework 3: The Auto-Fixing CI Agent Task: Using an agentic framework (like LangGraph), build a workflow that triggers on a failed GitHub Action.
+
+Requirement: The agent must:
+
+1. Read the error log.
+2. Use a "Tool" to read the code at the failing line.
+3. Propose a fix.
+4. Run the tests locally (using a terminal tool).
+5. If tests fail, analyze the new error and try again.
+
+Success Criteria: It must iterate at least twice if the first fix fails.
+
+BONUS CHALLENGE: Add a "Human-in-the-Loop" checkpoint where the agent asks for approval before applying fixes to critical files (e.g., database migrations)
+
+Run the tests locally (using a terminal tool).
+
+Success Criteria: It must iterate at least  (3-4 weeks)
+The Goal: This is where you separate yourself from "hobbyists." Learn to scale and secure these probabilistic systems.
+
+Core Tech: Distributed Tracing (OpenTelemetry), LLM Gateways (LiteLLM/Portkey), Rate Limiting, Prompt Caching, LLM Observability (LangSmith/Helicone).
+
+The Shift: Managing the "Cost" and "Latency" of AI.
+
+WHY THIS MATTERS: Anyone can call GPT-4. But can you do it at scale, securely, and cost-effectively? This is what separates senior backend engineers from junior developers in the AI era.
+
+Homework 4: The LLM Firewall & Budgeter Task: Build a middleware layer for your backend that intercepts all outgoing LLM calls.
+
+Requirement 1: Implement "Prompt Caching." If the same prompt is sent twice, return the cached response to save money/latency.
+
+Requirement 2: Implement a "PII Scrubber." Automatically redact email addresses or API keys from the prompt before it's sent to an external provider (OpenAI/Anthropic).
+
+Requirement 3: Add a budget cap. If the service spends more than $5.00 in a day, it should start returning "System Overloaded" to the user.
+
+Requirement 4: Add distributed tracing with OpenTelemetry to track latency, token usage, and costs per request.
+
+BONUS CHALLENGE: Implement automatic fallback - if GPT-4 is rate-limited or down, automatically retry with Claude or Gemini.
+
+---
+
+Phase 5: ADVANCED - Real-World Integration (Ongoing)
+The Goal: Apply everything you've learned to real-world scenarios.
+
+Projects to Pursue:
+1. **AI-Powered API Documentation Generator** - Use MCP + RAG to auto-generate and maintain API docs from your codebase
+2. **Intelligent Monitoring System** - Build an agent that monitors your production logs, detects anomalies, and suggests fixes
+3. **Multi-Agent Customer Support Backend** - Route tickets to specialized AI agents based on issue type
+4. **Code Review Agent** - Automatically review PRs for security issues, performance problems, and style violations
+
+WHY THIS MATTERS: Having a portfolio of these projects will make you stand out in interviews and prove you can deliver real valuel provider (OpenAI/Anthropic).
+
+Requirement 3: Add a budget cap. If the service spends more than $5.00 in a day, it should start returning "System Overloaded" to the user.
